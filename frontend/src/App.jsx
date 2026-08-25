@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
 import {
-  Building2,
   Loader2,
   LogOut,
   ShieldCheck,
@@ -12,6 +11,7 @@ import CategorySelector from './components/CategorySelector';
 import FileUploader from './components/FileUploader';
 import InspectionReport from './components/InspectionReport';
 import LoginPage from './components/LoginPage';
+import punjabGovernmentLogo from './assets/punjab-govt-logo.png';
 
 import {
   getCurrentSession,
@@ -154,13 +154,18 @@ export default function App() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-            <Loader2 className="h-7 w-7 animate-spin" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/70">
+            <img
+              src={punjabGovernmentLogo}
+              alt="Government of Punjab emblem"
+              className="h-full w-full object-contain"
+            />
           </div>
 
-          <p className="text-sm font-medium text-slate-600">
+          <div className="flex items-center justify-center gap-2 text-sm font-medium text-slate-600">
+            <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
             Verifying secure session...
-          </p>
+          </div>
         </div>
       </main>
     );
@@ -182,17 +187,25 @@ export default function App() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-              <Building2 className="h-6 w-6" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+              <img
+                src={punjabGovernmentLogo}
+                alt="Government of Punjab emblem"
+                className="h-full w-full object-contain"
+              />
             </div>
 
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-900">
-                AI Infrastructure Monitoring
+              <p className="truncate text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                Government of Punjab
               </p>
 
-              <p className="truncate text-xs text-slate-500">
-                School inspection demonstration portal
+              <p className="truncate text-sm font-bold text-slate-900 sm:text-base">
+                AI School Infrastructure Inspection
+              </p>
+
+              <p className="hidden truncate text-xs text-slate-500 sm:block">
+                Infrastructure monitoring and safety assessment portal
               </p>
             </div>
           </div>
@@ -207,7 +220,7 @@ export default function App() {
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loggingOut ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -225,17 +238,17 @@ export default function App() {
         <section className="mx-auto mb-9 max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700">
             <Sparkles className="h-3.5 w-3.5" />
-            AI-assisted assessment
+            Punjab School Infrastructure Assessment
           </div>
 
           <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            School Infrastructure Inspection
+            AI-Assisted School Infrastructure Inspection
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-            Upload a school-facility image to verify visible assets,
-            identify maintenance concerns, and generate a structured
-            inspection report.
+            Upload a school-facility image to verify visible assets, identify
+            maintenance concerns, and generate a structured infrastructure and
+            safety assessment.
           </p>
         </section>
 
@@ -330,11 +343,23 @@ export default function App() {
           </section>
         </div>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-slate-500">
-          Demonstration only. AI-generated observations should be reviewed by
-          an authorized person and must not replace a qualified structural or
-          safety inspection.
-        </p>
+        <footer className="mx-auto mt-8 max-w-4xl border-t border-slate-200 pt-6 text-center">
+          <div className="mb-3 flex items-center justify-center gap-2 text-xs font-semibold text-slate-700">
+            <img
+              src={punjabGovernmentLogo}
+              alt=""
+              aria-hidden="true"
+              className="h-7 w-7 object-contain"
+            />
+            <span>Government of Punjab</span>
+          </div>
+
+          <p className="text-xs leading-5 text-slate-500">
+            Demonstration only. AI-generated observations should be reviewed by
+            an authorized person and must not replace a qualified structural,
+            engineering, or safety inspection.
+          </p>
+        </footer>
       </div>
     </main>
   );

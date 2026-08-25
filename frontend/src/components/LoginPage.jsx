@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
+
 import {
   AlertCircle,
-  Building2,
   Eye,
   EyeOff,
   Loader2,
@@ -9,8 +9,8 @@ import {
   User,
 } from 'lucide-react';
 
+import punjabGovernmentLogo from '../assets/punjab-govt-logo.png';
 import { loginUser } from '../services/api';
-
 
 export default function LoginPage({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -18,7 +18,6 @@ export default function LoginPage({ onLogin }) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -32,11 +31,7 @@ export default function LoginPage({ onLogin }) {
     setErrorMessage('');
 
     try {
-      const session = await loginUser(
-        username.trim(),
-        password,
-      );
-
+      const session = await loginUser(username.trim(), password);
       onLogin(session);
     } catch (error) {
       if (error.status === 401) {
@@ -51,25 +46,36 @@ export default function LoginPage({ onLogin }) {
     }
   };
 
-
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md">
-        <div className="mb-6 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-            <Building2 className="h-8 w-8" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-emerald-700" />
+      <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald-100/60 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 bottom-14 h-72 w-72 rounded-full bg-amber-100/60 blur-3xl" />
+
+      <div className="relative w-full max-w-md">
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-5 flex h-28 w-28 items-center justify-center rounded-3xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/70">
+            <img
+              src={punjabGovernmentLogo}
+              alt="Government of Punjab emblem"
+              className="h-full w-full object-contain"
+            />
           </div>
 
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Demonstration Environment
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
+            Government of Punjab
           </p>
 
           <h1 className="text-3xl font-bold tracking-tight text-slate-950">
-            School Infrastructure Inspection
+            School Infrastructure Inspection Portal
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-slate-600">
-            Sign in to access the AI-assisted infrastructure and safety
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Demonstration Environment
+          </p>
+
+          <p className="mt-4 text-sm leading-6 text-slate-600">
+            Sign in to access the AI-assisted school infrastructure and safety
             inspection dashboard.
           </p>
         </div>
@@ -147,10 +153,8 @@ export default function LoginPage({ onLogin }) {
                 <button
                   type="button"
                   onClick={() => setPasswordVisible((visible) => !visible)}
-                  className="absolute right-3 top-1/2 rounded-lg p-1.5 -translate-y-1/2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                  aria-label={
-                    passwordVisible ? 'Hide password' : 'Show password'
-                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  aria-label={passwordVisible ? 'Hide password' : 'Show password'}
                 >
                   {passwordVisible ? (
                     <EyeOff className="h-4.5 w-4.5" />

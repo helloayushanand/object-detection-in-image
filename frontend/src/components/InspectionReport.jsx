@@ -3,7 +3,6 @@ import React from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
-  Clock,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
@@ -46,22 +45,8 @@ export default function InspectionReport({ data }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <div className="flex items-center rounded-2xl border border-slate-200 bg-slate-50 p-4">
         {getStatusBadge(data.overall_status)}
-
-        <div className="flex items-center gap-4 text-xs text-slate-500">
-          <span>
-            Confidence:{' '}
-            <strong className="capitalize text-slate-800">
-              {data.confidence}
-            </strong>
-          </span>
-
-          <span className="flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" />
-            {data.latency_seconds}s
-          </span>
-        </div>
       </div>
 
       {!data.is_valid_context && (
@@ -69,8 +54,7 @@ export default function InspectionReport({ data }) {
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
 
           <span>
-            The uploaded image may not match the selected inspection
-            category.
+            The uploaded image may not match the selected inspection category.
           </span>
         </div>
       )}
@@ -104,30 +88,36 @@ export default function InspectionReport({ data }) {
                 </span>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  {details.present ? (
-                    <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700">
-                      Present
-                    </span>
-                  ) : (
-                    <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-500">
-                      Absent
-                    </span>
+                  {typeof details?.present === 'boolean' && (
+                    details.present ? (
+                      <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700">
+                        Present
+                      </span>
+                    ) : (
+                      <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-500">
+                        Absent
+                      </span>
+                    )
                   )}
 
-                  {details.condition && (
+                  {details?.condition && (
                     <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1 capitalize text-slate-600">
                       {details.condition}
                     </span>
                   )}
                 </div>
 
-                {details.location && details.location !== 'NA' && (
-                  <p className="w-full text-xs leading-5 text-slate-500">
-                    Location: {details.location}
-                  </p>
-                )}
+                {details?.location &&
+                  details.location.toUpperCase() !== 'NA' && (
+                    <p className="w-full text-xs leading-5 text-slate-500">
+                      <span className="font-medium text-slate-600">
+                        Location:
+                      </span>{' '}
+                      {details.location}
+                    </p>
+                  )}
 
-                {details.details && (
+                {details?.details && (
                   <p className="w-full text-xs leading-5 text-slate-500">
                     {details.details}
                   </p>
