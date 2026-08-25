@@ -1,0 +1,81 @@
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local portable Node installation
+node-v*-win-x64/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# Frontend build output
+dist/
+build/
+frontend/dist/
+frontend/build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Model files, if large
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# IDE *iles
+.vscode/
+.idea/
+
+# Operating *ystem files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+
+# Python virtual environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node dependencies and portable installation
+node_modules/
+frontend/node_modules/
+node-v*-win-x64/
+node-v*-win-x64.zip
+
+# Build output
+dist/
+build/
+frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
