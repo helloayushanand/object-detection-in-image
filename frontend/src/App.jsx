@@ -19,7 +19,6 @@ import {
   runInspection,
 } from './services/api';
 
-
 export default function App() {
   const [sessionChecking, setSessionChecking] = useState(true);
   const [session, setSession] = useState(null);
@@ -32,7 +31,6 @@ export default function App() {
   const [report, setReport] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
-
   useEffect(() => {
     let active = true;
 
@@ -43,7 +41,7 @@ export default function App() {
         if (active) {
           setSession(currentSession);
         }
-      } catch (error) {
+      } catch {
         if (active) {
           setSession(null);
         }
@@ -61,7 +59,6 @@ export default function App() {
     };
   }, []);
 
-
   useEffect(() => {
     return () => {
       if (previewUrl) {
@@ -69,7 +66,6 @@ export default function App() {
       }
     };
   }, [previewUrl]);
-
 
   const handleFileSelect = (selectedFile) => {
     if (!selectedFile) {
@@ -102,7 +98,6 @@ export default function App() {
     setErrorMessage('');
   };
 
-
   const handleClearFile = () => {
     if (previewUrl) {
       URL.revokeObjectURL(previewUrl);
@@ -114,7 +109,6 @@ export default function App() {
     setErrorMessage('');
   };
 
-
   const handleRunInspection = async () => {
     if (!file || loading) {
       return;
@@ -125,11 +119,7 @@ export default function App() {
     setErrorMessage('');
 
     try {
-      const inspectionReport = await runInspection(
-        category,
-        file,
-      );
-
+      const inspectionReport = await runInspection(category, file);
       setReport(inspectionReport);
     } catch (error) {
       if (error.status === 401) {
@@ -146,14 +136,13 @@ export default function App() {
     }
   };
 
-
   const handleLogout = async () => {
     setLoggingOut(true);
 
     try {
       await logoutUser();
     } catch {
-      // Clear the local interface state even if the backend is unavailable.
+      // Clear local state even if the backend cannot be reached.
     } finally {
       handleClearFile();
       setSession(null);
@@ -161,10 +150,9 @@ export default function App() {
     }
   };
 
-
   if (sessionChecking) {
     return (
-      <main className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <main className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
             <Loader2 className="h-7 w-7 animate-spin" />
@@ -178,7 +166,6 @@ export default function App() {
     );
   }
 
-
   if (!session) {
     return (
       <LoginPage
@@ -189,7 +176,6 @@ export default function App() {
       />
     );
   }
-
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -294,7 +280,7 @@ export default function App() {
               type="button"
               onClick={handleRunInspection}
               disabled={!file || loading}
-              className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+              className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
             >
               {loading ? (
                 <>
@@ -310,13 +296,13 @@ export default function App() {
             </button>
           </section>
 
-          <section className="min-h-[420px] rounded-3xl bg-slate-950 p-5 shadow-xl shadow-slate-300/30 sm:p-6">
+          <section className="min-h-[420px] rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <div className="mb-5">
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-slate-900">
                 Inspection report
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-500">
                 AI-generated findings based on visible image evidence.
               </p>
             </div>
@@ -324,13 +310,13 @@ export default function App() {
             {report ? (
               <InspectionReport data={report} />
             ) : (
-              <div className="flex min-h-[310px] items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/50 p-8 text-center">
+              <div className="flex min-h-[310px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
                 <div>
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-slate-400">
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                     <ShieldCheck className="h-6 w-6" />
                   </div>
 
-                  <p className="text-sm font-medium text-slate-300">
+                  <p className="text-sm font-semibold text-slate-800">
                     No inspection report generated
                   </p>
 
